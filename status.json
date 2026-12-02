@@ -2,15 +2,15 @@
   "health": "Operational",
   "scope": "cluster",
   "system": {
-    "cpu": 27.3,
-    "memory": 49.2,
+    "cpu": 35,
+    "memory": 49.3,
     "storage": {
       "used_tb": 1.68,
       "total_tb": 2.8,
       "mountpoint": "configured"
     },
     "hostname": "docker",
-    "uptime_seconds": 775403,
+    "uptime_seconds": 789680,
     "kernel": "6.12.117+deb13-amd64"
   },
   "kubernetes": {
@@ -19,19 +19,19 @@
     "pods": 54,
     "running": 54,
     "deployments": 23,
-    "cpu": 7.3,
-    "memory": 16.3
+    "cpu": 7.7,
+    "memory": 16
   },
   "docker": {
-    "containers": 55,
+    "containers": 53,
     "hosts": [
       {
         "name": "docker",
-        "containers": 38
+        "containers": 37
       },
       {
         "name": "192.168.1.74",
-        "containers": 17
+        "containers": 16
       }
     ]
   },
@@ -40,46 +40,45 @@
     "online": 3,
     "guests": 13,
     "running": 8,
-    "cpu": 27.3,
+    "cpu": 35,
     "cores": 60,
-    "memory": 49.2,
+    "memory": 49.3,
     "memory_total_tb": 0.19373859837651253,
     "storage": {
-      "used_tb": 7.28,
-      "total_tb": 12.03
+      "used_tb": 6.08,
+      "total_tb": 10.49
     },
     "hosts": [
       {
         "name": "forest",
         "online": true,
-        "cpu": 48.8,
-        "memory": 54.3,
+        "cpu": 60,
+        "memory": 54.6,
         "guests": 2,
-        "uptime_seconds": 775679
+        "uptime_seconds": 789959
       },
       {
         "name": "rackintosh",
         "online": true,
-        "cpu": 13.7,
-        "memory": 44.3,
+        "cpu": 19.6,
+        "memory": 44.4,
         "guests": 4,
-        "uptime_seconds": 775453
+        "uptime_seconds": 789733
       },
       {
         "name": "silicium",
         "online": true,
-        "cpu": 7.3,
-        "memory": 80,
+        "cpu": 7.6,
+        "memory": 79.5,
         "guests": 2,
-        "uptime_seconds": 775712
+        "uptime_seconds": 789982
       }
     ]
   },
-  "updated": "2026-12-02T19:03:30.221779244Z",
-  "asset_version": "1796238210",
+  "updated": "2026-12-02T23:01:27.113689495Z",
+  "asset_version": "1796252487",
   "history": {
     "time": [
-      "2026-11-25T23:03:56.803976288Z",
       "2026-11-26T03:08:26.773307725Z",
       "2026-11-26T07:01:30.326990549Z",
       "2026-11-26T11:08:30.237802482Z",
@@ -120,10 +119,10 @@
       "2026-12-02T07:04:57.288042679Z",
       "2026-12-02T11:09:30.181226656Z",
       "2026-12-02T15:12:30.359941118Z",
-      "2026-12-02T19:03:30.221779244Z"
+      "2026-12-02T19:03:30.221779244Z",
+      "2026-12-02T23:01:27.113689495Z"
     ],
     "cpu": [
-      8.4,
       10.3,
       10.1,
       7.5,
@@ -164,10 +163,10 @@
       24.3,
       26.2,
       21.5,
-      27.3
+      27.3,
+      35
     ],
     "memory": [
-      45.5,
       46.7,
       47.3,
       47.4,
@@ -208,7 +207,8 @@
       48.9,
       49.3,
       49.4,
-      49.2
+      49.2,
+      49.3
     ],
     "storage": [
       60,
