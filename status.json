@@ -2,7 +2,7 @@
   "health": "Operational",
   "scope": "cluster",
   "system": {
-    "cpu": 25.9,
+    "cpu": 24.3,
     "memory": 48.9,
     "storage": {
       "used_tb": 1.68,
@@ -10,7 +10,7 @@
       "mountpoint": "configured"
     },
     "hostname": "docker",
-    "uptime_seconds": 718467,
+    "uptime_seconds": 732290,
     "kernel": "6.12.117+deb13-amd64"
   },
   "kubernetes": {
@@ -20,7 +20,7 @@
     "running": 54,
     "deployments": 23,
     "cpu": 7.3,
-    "memory": 16.3
+    "memory": 16
   },
   "docker": {
     "containers": 55,
@@ -40,7 +40,7 @@
     "online": 3,
     "guests": 13,
     "running": 8,
-    "cpu": 25.9,
+    "cpu": 24.3,
     "cores": 60,
     "memory": 48.9,
     "memory_total_tb": 0.19373859837651253,
@@ -52,34 +52,33 @@
       {
         "name": "forest",
         "online": true,
-        "cpu": 45.5,
-        "memory": 54.2,
+        "cpu": 38.7,
+        "memory": 53.8,
         "guests": 2,
-        "uptime_seconds": 718749
+        "uptime_seconds": 732569
       },
       {
         "name": "rackintosh",
         "online": true,
-        "cpu": 13.5,
-        "memory": 44,
+        "cpu": 15.5,
+        "memory": 44.1,
         "guests": 4,
-        "uptime_seconds": 718522
+        "uptime_seconds": 732341
       },
       {
         "name": "silicium",
         "online": true,
-        "cpu": 7.7,
+        "cpu": 8.3,
         "memory": 79.1,
         "guests": 2,
-        "uptime_seconds": 718772
+        "uptime_seconds": 732592
       }
     ]
   },
-  "updated": "2026-12-02T03:14:33.366381436Z",
-  "asset_version": "1796181273",
+  "updated": "2026-12-02T07:04:57.288042679Z",
+  "asset_version": "1796195097",
   "history": {
     "time": [
-      "2026-11-25T07:09:30.595612035Z",
       "2026-11-25T11:09:27.25948563Z",
       "2026-11-25T15:00:36.885120001Z",
       "2026-11-25T19:11:30.279270414Z",
@@ -120,10 +119,10 @@
       "2026-12-01T15:05:27.20257401Z",
       "2026-12-01T19:04:06.915411533Z",
       "2026-12-01T23:11:07.15357223Z",
-      "2026-12-02T03:14:33.366381436Z"
+      "2026-12-02T03:14:33.366381436Z",
+      "2026-12-02T07:04:57.288042679Z"
     ],
     "cpu": [
-      32.3,
       30.5,
       7.8,
       10,
@@ -164,10 +163,10 @@
       11.7,
       8,
       25.1,
-      25.9
+      25.9,
+      24.3
     ],
     "memory": [
-      47,
       47.1,
       46.8,
       46.8,
@@ -208,6 +207,7 @@
       48.9,
       48.9,
       49,
+      48.9,
       48.9
     ],
     "storage": [
