@@ -35,4 +35,11 @@ I design, deploy, and operate production-style infrastructure at home: a three-n
 </picture>
 
 
-<sub>Snapshot 03 Dec 2026, 23:14 UTC. Rendered every four hours by <a href="https://github.com/schpeterzon/homelab-stat-for-bio">homelab-stat-for-bio</a>. Raw data: <a href="status.json">status.json</a>.</sub>
+<details>
+<summary>Collector notices (1)</summary>
+
+- `kubernetes: node query failed: exit status 1`
+
+</details>
+
+<sub>Snapshot 04 Dec 2026, 03:09 UTC. Rendered every four hours by <a href="https://github.com/schpeterzon/homelab-stat-for-bio">homelab-stat-for-bio</a>. Raw data: <a href="status.json">status.json</a>.</sub>

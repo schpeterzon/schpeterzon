@@ -1,33 +1,31 @@
 {
-  "health": "Operational",
+  "health": "Degraded",
   "scope": "cluster",
   "system": {
-    "cpu": 10.6,
-    "memory": 45.5,
+    "cpu": 4.6,
+    "memory": 35.5,
     "storage": {
       "used_tb": 1.68,
       "total_tb": 2.8,
       "mountpoint": "configured"
     },
     "hostname": "docker",
-    "uptime_seconds": 876847,
+    "uptime_seconds": 890950,
     "kernel": "6.12.117+deb13-amd64"
   },
   "kubernetes": {
-    "nodes": 3,
-    "ready": 3,
-    "pods": 54,
-    "running": 54,
-    "deployments": 23,
-    "cpu": 7.3,
-    "memory": 17.7
+    "nodes": 0,
+    "ready": 0,
+    "pods": 0,
+    "running": 0,
+    "deployments": 0
   },
   "docker": {
-    "containers": 53,
+    "containers": 61,
     "hosts": [
       {
         "name": "docker",
-        "containers": 37
+        "containers": 45
       },
       {
         "name": "192.168.1.74",
@@ -38,11 +36,11 @@
   "proxmox": {
     "nodes": 3,
     "online": 3,
-    "guests": 13,
-    "running": 8,
-    "cpu": 10.6,
+    "guests": 15,
+    "running": 6,
+    "cpu": 4.6,
     "cores": 60,
-    "memory": 45.5,
+    "memory": 35.5,
     "memory_total_tb": 0.19373859837651253,
     "storage": {
       "used_tb": 6.09,
@@ -52,34 +50,36 @@
       {
         "name": "forest",
         "online": true,
-        "cpu": 10.4,
-        "memory": 56.5,
+        "cpu": 2.4,
+        "memory": 44.8,
         "guests": 2,
-        "uptime_seconds": 877126
+        "uptime_seconds": 891235
       },
       {
         "name": "rackintosh",
         "online": true,
-        "cpu": 9.8,
-        "memory": 38.2,
+        "cpu": 6.4,
+        "memory": 32.2,
         "guests": 4,
-        "uptime_seconds": 876900
+        "uptime_seconds": 890999
       },
       {
         "name": "silicium",
         "online": true,
-        "cpu": 18,
-        "memory": 68.8,
-        "guests": 2,
-        "uptime_seconds": 877150
+        "cpu": 2.8,
+        "memory": 17.7,
+        "guests": 0,
+        "uptime_seconds": 891260
       }
     ]
   },
-  "updated": "2026-12-03T23:14:13.924827683Z",
-  "asset_version": "1796339653",
+  "updated": "2026-12-04T03:09:17.274092216Z",
+  "asset_version": "1796353757",
+  "errors": [
+    "kubernetes: node query failed: exit status 1"
+  ],
   "history": {
     "time": [
-      "2026-11-27T03:07:06.931874318Z",
       "2026-11-27T07:01:09.65617965Z",
       "2026-11-27T11:13:16.884662957Z",
       "2026-11-27T15:03:30.241076993Z",
@@ -120,10 +120,10 @@
       "2026-12-03T11:09:57.15603072Z",
       "2026-12-03T15:05:15.89193186Z",
       "2026-12-03T19:05:15.823837619Z",
-      "2026-12-03T23:14:13.924827683Z"
+      "2026-12-03T23:14:13.924827683Z",
+      "2026-12-04T03:09:17.274092216Z"
     ],
     "cpu": [
-      7.9,
       9.5,
       8.2,
       6.7,
@@ -164,10 +164,10 @@
       13.8,
       9,
       7,
-      10.6
+      10.6,
+      4.6
     ],
     "memory": [
-      47.1,
       47.9,
       48,
       47.8,
@@ -208,7 +208,8 @@
       45.1,
       45.3,
       45.6,
-      45.5
+      45.5,
+      35.5
     ],
     "storage": [
       60,
