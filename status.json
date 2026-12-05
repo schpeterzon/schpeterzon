@@ -1,16 +1,16 @@
 {
   "health": "Degraded",
-  "scope": "cluster",
+  "scope": "host",
   "system": {
-    "cpu": 7.2,
-    "memory": 36.3,
+    "cpu": 31.7,
+    "memory": 26.3,
     "storage": {
       "used_tb": 1.68,
       "total_tb": 2.8,
       "mountpoint": "configured"
     },
     "hostname": "docker",
-    "uptime_seconds": 962710,
+    "uptime_seconds": 977299,
     "kernel": "6.12.117+deb13-amd64"
   },
   "kubernetes": {
@@ -21,58 +21,37 @@
     "deployments": 0
   },
   "docker": {
-    "containers": 53,
+    "containers": 45,
     "hosts": [
       {
         "name": "docker",
         "containers": 45
-      },
-      {
-        "name": "192.168.1.74",
-        "containers": 8
       }
     ]
   },
   "proxmox": {
-    "nodes": 2,
-    "online": 2,
-    "guests": 13,
-    "running": 5,
-    "cpu": 7.2,
-    "cores": 56,
-    "memory": 36.3,
-    "memory_total_tb": 0.18426470085978508,
+    "nodes": 0,
+    "online": 0,
+    "guests": 0,
+    "running": 0,
+    "cpu": 0,
+    "cores": 0,
+    "memory": 0,
+    "memory_total_tb": 0,
     "storage": {
-      "used_tb": 6,
-      "total_tb": 6.63
-    },
-    "hosts": [
-      {
-        "name": "forest",
-        "online": true,
-        "cpu": 5.9,
-        "memory": 44.4,
-        "guests": 1,
-        "uptime_seconds": 962986
-      },
-      {
-        "name": "rackintosh",
-        "online": true,
-        "cpu": 8.1,
-        "memory": 32.3,
-        "guests": 4,
-        "uptime_seconds": 962762
-      }
-    ]
+      "used_tb": 0,
+      "total_tb": 0
+    }
   },
-  "updated": "2026-12-04T23:05:17.220934969Z",
-  "asset_version": "1796425517",
+  "updated": "2026-12-05T03:08:25.699259295Z",
+  "asset_version": "1796440105",
   "errors": [
-    "kubernetes: node query failed: exit status 1"
+    "docker: unreachable endpoints: ssh:homelab-agent@192.168.1.74: exit status 255",
+    "kubernetes: node query failed: exit status 1",
+    "proxmox: Get \"https://rackintosh.kismagyarorszag.com:8006/api2/json/cluster/resources\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   ],
   "history": {
     "time": [
-      "2026-11-28T03:05:30.297254715Z",
       "2026-11-28T07:04:30.290019976Z",
       "2026-11-28T11:04:36.781765615Z",
       "2026-11-28T15:09:26.772933465Z",
@@ -113,10 +92,10 @@
       "2026-12-04T11:08:19.131937117Z",
       "2026-12-04T15:06:30.615304395Z",
       "2026-12-04T19:09:30.357548446Z",
-      "2026-12-04T23:05:17.220934969Z"
+      "2026-12-04T23:05:17.220934969Z",
+      "2026-12-05T03:08:25.699259295Z"
     ],
     "cpu": [
-      8.1,
       8,
       8.7,
       15.4,
@@ -157,10 +136,10 @@
       7.5,
       8.6,
       12,
-      7.2
+      7.2,
+      31.7
     ],
     "memory": [
-      48,
       48.3,
       48.3,
       48.4,
@@ -201,7 +180,8 @@
       37,
       36.9,
       36.8,
-      36.3
+      36.3,
+      26.3
     ],
     "storage": [
       60,

@@ -36,10 +36,12 @@ I design, deploy, and operate production-style infrastructure at home: a three-n
 
 
 <details>
-<summary>Collector notices (1)</summary>
+<summary>Collector notices (3)</summary>
 
+- `docker: unreachable endpoints: ssh:homelab-agent@192.168.1.74: exit status 255`
 - `kubernetes: node query failed: exit status 1`
+- `proxmox: Get "https://rackintosh.kismagyarorszag.com:8006/api2/json/cluster/resources": context deadline exceeded (Client.Timeout exceeded while awaiting headers)`
 
 </details>
 
-<sub>Snapshot 04 Dec 2026, 23:05 UTC. Rendered every four hours by <a href="https://github.com/schpeterzon/homelab-stat-for-bio">homelab-stat-for-bio</a>. Raw data: <a href="status.json">status.json</a>.</sub>
+<sub>Snapshot 05 Dec 2026, 03:08 UTC. Rendered every four hours by <a href="https://github.com/schpeterzon/homelab-stat-for-bio">homelab-stat-for-bio</a>. Raw data: <a href="status.json">status.json</a>.</sub>
