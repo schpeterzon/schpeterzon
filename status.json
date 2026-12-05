@@ -1,16 +1,16 @@
 {
   "health": "Degraded",
-  "scope": "host",
+  "scope": "cluster",
   "system": {
-    "cpu": 31.7,
-    "memory": 26.3,
+    "cpu": 10.7,
+    "memory": 40.3,
     "storage": {
       "used_tb": 1.68,
       "total_tb": 2.8,
       "mountpoint": "configured"
     },
     "hostname": "docker",
-    "uptime_seconds": 977299,
+    "uptime_seconds": 991703,
     "kernel": "6.12.117+deb13-amd64"
   },
   "kubernetes": {
@@ -30,29 +30,37 @@
     ]
   },
   "proxmox": {
-    "nodes": 0,
-    "online": 0,
-    "guests": 0,
-    "running": 0,
-    "cpu": 0,
-    "cores": 0,
-    "memory": 0,
-    "memory_total_tb": 0,
+    "nodes": 1,
+    "online": 1,
+    "guests": 11,
+    "running": 5,
+    "cpu": 10.7,
+    "cores": 32,
+    "memory": 40.3,
+    "memory_total_tb": 0.12286476418375969,
     "storage": {
-      "used_tb": 0,
-      "total_tb": 0
-    }
+      "used_tb": 1.76,
+      "total_tb": 2.5
+    },
+    "hosts": [
+      {
+        "name": "rackintosh",
+        "online": true,
+        "cpu": 10.7,
+        "memory": 40.3,
+        "guests": 5,
+        "uptime_seconds": 991756
+      }
+    ]
   },
-  "updated": "2026-12-05T03:08:25.699259295Z",
-  "asset_version": "1796440105",
+  "updated": "2026-12-05T07:08:30.279905613Z",
+  "asset_version": "1796454510",
   "errors": [
     "docker: unreachable endpoints: ssh:homelab-agent@192.168.1.74: exit status 255",
-    "kubernetes: node query failed: exit status 1",
-    "proxmox: Get \"https://rackintosh.kismagyarorszag.com:8006/api2/json/cluster/resources\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+    "kubernetes: node query failed: exit status 1"
   ],
   "history": {
     "time": [
-      "2026-11-28T07:04:30.290019976Z",
       "2026-11-28T11:04:36.781765615Z",
       "2026-11-28T15:09:26.772933465Z",
       "2026-11-28T19:03:16.859021557Z",
@@ -93,10 +101,10 @@
       "2026-12-04T15:06:30.615304395Z",
       "2026-12-04T19:09:30.357548446Z",
       "2026-12-04T23:05:17.220934969Z",
-      "2026-12-05T03:08:25.699259295Z"
+      "2026-12-05T03:08:25.699259295Z",
+      "2026-12-05T07:08:30.279905613Z"
     ],
     "cpu": [
-      8,
       8.7,
       15.4,
       7.1,
@@ -137,10 +145,10 @@
       8.6,
       12,
       7.2,
-      31.7
+      31.7,
+      10.7
     ],
     "memory": [
-      48.3,
       48.3,
       48.4,
       48.5,
@@ -181,7 +189,8 @@
       36.9,
       36.8,
       36.3,
-      26.3
+      26.3,
+      40.3
     ],
     "storage": [
       60,
