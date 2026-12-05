@@ -2,15 +2,15 @@
   "health": "Degraded",
   "scope": "cluster",
   "system": {
-    "cpu": 15.6,
-    "memory": 48.9,
+    "cpu": 10.6,
+    "memory": 52.5,
     "storage": {
       "used_tb": 1.68,
       "total_tb": 2.8,
       "mountpoint": "configured"
     },
     "hostname": "docker",
-    "uptime_seconds": 1020500,
+    "uptime_seconds": 1034630,
     "kernel": "6.12.117+deb13-amd64"
   },
   "kubernetes": {
@@ -34,9 +34,9 @@
     "online": 1,
     "guests": 11,
     "running": 5,
-    "cpu": 15.6,
+    "cpu": 10.6,
     "cores": 32,
-    "memory": 48.9,
+    "memory": 52.5,
     "memory_total_tb": 0.12286476418375969,
     "storage": {
       "used_tb": 1.76,
@@ -46,22 +46,21 @@
       {
         "name": "rackintosh",
         "online": true,
-        "cpu": 15.6,
-        "memory": 48.9,
+        "cpu": 10.6,
+        "memory": 52.5,
         "guests": 5,
-        "uptime_seconds": 1020546
+        "uptime_seconds": 1034686
       }
     ]
   },
-  "updated": "2026-12-05T15:08:26.790127532Z",
-  "asset_version": "1796483306",
+  "updated": "2026-12-05T19:03:57.103241685Z",
+  "asset_version": "1796497437",
   "errors": [
     "docker: unreachable endpoints: ssh:homelab-agent@192.168.1.74: exit status 255",
     "kubernetes: node query failed: exit status 1"
   ],
   "history": {
     "time": [
-      "2026-11-28T19:03:16.859021557Z",
       "2026-11-28T23:14:30.334853943Z",
       "2026-11-29T03:10:30.304387852Z",
       "2026-11-29T07:04:06.778088621Z",
@@ -102,10 +101,10 @@
       "2026-12-05T03:08:25.699259295Z",
       "2026-12-05T07:08:30.279905613Z",
       "2026-12-05T11:15:26.855310639Z",
-      "2026-12-05T15:08:26.790127532Z"
+      "2026-12-05T15:08:26.790127532Z",
+      "2026-12-05T19:03:57.103241685Z"
     ],
     "cpu": [
-      7.1,
       8.3,
       8,
       9.7,
@@ -146,10 +145,10 @@
       31.7,
       10.7,
       15.4,
-      15.6
+      15.6,
+      10.6
     ],
     "memory": [
-      48.5,
       48.5,
       48.4,
       47.8,
@@ -190,7 +189,8 @@
       26.3,
       40.3,
       45.7,
-      48.9
+      48.9,
+      52.5
     ],
     "storage": [
       60,
