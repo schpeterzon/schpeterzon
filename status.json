@@ -2,7 +2,7 @@
   "health": "Degraded",
   "scope": "cluster",
   "system": {
-    "cpu": 18.2,
+    "cpu": 16,
     "memory": 52.4,
     "storage": {
       "used_tb": 1.68,
@@ -10,7 +10,7 @@
       "mountpoint": "configured"
     },
     "hostname": "docker",
-    "uptime_seconds": 1279523,
+    "uptime_seconds": 1294224,
     "kernel": "6.12.117+deb13-amd64"
   },
   "kubernetes": {
@@ -34,7 +34,7 @@
     "online": 1,
     "guests": 11,
     "running": 5,
-    "cpu": 18.2,
+    "cpu": 16,
     "cores": 32,
     "memory": 52.4,
     "memory_total_tb": 0.12286476418375969,
@@ -46,22 +46,21 @@
       {
         "name": "rackintosh",
         "online": true,
-        "cpu": 18.2,
+        "cpu": 16,
         "memory": 52.4,
         "guests": 5,
-        "uptime_seconds": 1279571
+        "uptime_seconds": 1294271
       }
     ]
   },
-  "updated": "2026-12-08T15:05:30.3433706Z",
-  "asset_version": "1796742330",
+  "updated": "2026-12-08T19:10:30.412944024Z",
+  "asset_version": "1796757030",
   "errors": [
     "docker: unreachable endpoints: ssh:homelab-agent@192.168.1.74: exit status 255",
     "kubernetes: node query failed: exit status 1"
   ],
   "history": {
     "time": [
-      "2026-12-01T19:04:06.915411533Z",
       "2026-12-01T23:11:07.15357223Z",
       "2026-12-02T03:14:33.366381436Z",
       "2026-12-02T07:04:57.288042679Z",
@@ -102,10 +101,10 @@
       "2026-12-08T03:08:07.270699863Z",
       "2026-12-08T07:12:30.242793862Z",
       "2026-12-08T11:07:06.789882346Z",
-      "2026-12-08T15:05:30.3433706Z"
+      "2026-12-08T15:05:30.3433706Z",
+      "2026-12-08T19:10:30.412944024Z"
     ],
     "cpu": [
-      8,
       25.1,
       25.9,
       24.3,
@@ -146,10 +145,10 @@
       15.6,
       15.1,
       21.5,
-      18.2
+      18.2,
+      16
     ],
     "memory": [
-      48.9,
       49,
       48.9,
       48.9,
@@ -187,6 +186,7 @@
       52.7,
       52.4,
       52.2,
+      52.4,
       52.4,
       52.4,
       52.4,
