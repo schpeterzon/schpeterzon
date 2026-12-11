@@ -43,4 +43,4 @@ I design, deploy, and operate production-style infrastructure at home: a three-n
 
 </details>
 
-<sub>Snapshot 11 Dec 2026, 03:06 UTC. Rendered every four hours by <a href="https://github.com/schpeterzon/homelab-stat-for-bio">homelab-stat-for-bio</a>. Raw data: <a href="status.json">status.json</a>.</sub>
+<sub>Snapshot 11 Dec 2026, 07:11 UTC. Rendered every four hours by <a href="https://github.com/schpeterzon/homelab-stat-for-bio">homelab-stat-for-bio</a>. Raw data: <a href="status.json">status.json</a>.</sub>
