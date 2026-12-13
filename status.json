@@ -2,16 +2,16 @@
   "health": "Degraded",
   "scope": "cluster",
   "system": {
-    "cpu": 66.3,
-    "memory": 43.5,
+    "cpu": 9,
+    "memory": 24.2,
     "storage": {
       "used_tb": 1.68,
       "total_tb": 2.8,
       "mountpoint": "configured"
     },
     "hostname": "docker",
-    "uptime_seconds": 1596684,
-    "kernel": "6.12.117+deb13-amd64"
+    "uptime_seconds": 208,
+    "kernel": "6.12.121+deb13-amd64"
   },
   "kubernetes": {
     "nodes": 0,
@@ -32,36 +32,35 @@
   "proxmox": {
     "nodes": 1,
     "online": 1,
-    "guests": 11,
-    "running": 4,
-    "cpu": 66.3,
+    "guests": 12,
+    "running": 3,
+    "cpu": 9,
     "cores": 32,
-    "memory": 43.5,
-    "memory_total_tb": 0.12286476418375969,
+    "memory": 24.2,
+    "memory_total_tb": 0.12286477163434029,
     "storage": {
-      "used_tb": 1.73,
+      "used_tb": 2.01,
       "total_tb": 2.5
     },
     "hosts": [
       {
         "name": "rackintosh",
         "online": true,
-        "cpu": 66.3,
-        "memory": 43.5,
-        "guests": 4,
-        "uptime_seconds": 1596740
+        "cpu": 9,
+        "memory": 24.2,
+        "guests": 3,
+        "uptime_seconds": 68548
       }
     ]
   },
-  "updated": "2026-12-12T07:11:30.719347398Z",
-  "asset_version": "1797059490",
+  "updated": "2026-12-13T06:50:49.174606648Z",
+  "asset_version": "1797144649",
   "errors": [
     "docker: unreachable endpoints: ssh:homelab-agent@192.168.1.74: exit status 255",
     "kubernetes: node query failed: exit status 1"
   ],
   "history": {
     "time": [
-      "2026-12-05T11:15:26.855310639Z",
       "2026-12-05T15:08:26.790127532Z",
       "2026-12-05T19:03:57.103241685Z",
       "2026-12-05T23:09:57.17097022Z",
@@ -102,10 +101,10 @@
       "2026-12-11T19:11:50.207293422Z",
       "2026-12-11T23:01:30.62330411Z",
       "2026-12-12T03:14:30.562100421Z",
-      "2026-12-12T07:11:30.719347398Z"
+      "2026-12-12T07:11:30.719347398Z",
+      "2026-12-13T06:50:49.174606648Z"
     ],
     "cpu": [
-      15.4,
       15.6,
       10.6,
       17.9,
@@ -146,10 +145,10 @@
       57.6,
       15.7,
       14.6,
-      66.3
+      66.3,
+      9
     ],
     "memory": [
-      45.7,
       48.9,
       52.5,
       52.4,
@@ -190,7 +189,8 @@
       43,
       43.2,
       43.6,
-      43.5
+      43.5,
+      24.2
     ],
     "storage": [
       60,
