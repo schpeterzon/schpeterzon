@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="176" viewBox="0 0 1200 176" role="img" aria-labelledby="title">
+  <title id="title">3 Proxmox servers, at least 25 Compose projects and at least 45 Docker containers</title>
+  <path d="M367 12v143M787 12v143" fill="none" stroke="#ccd0d4" stroke-width="1.5"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <g fill="#191b1d" font-size="103" font-weight="500" letter-spacing="-3">
+      <text x="-4" y="89">3</text>
+      <text x="415" y="89">25</text>
+      <text x="835" y="89">45</text>
+    </g>
+    <path stroke="#db401e" stroke-width="6" d="M538 35h34m-17-17v34M958 35h34m-17-17v34"/>
+    <g fill="#434951" font-size="38" letter-spacing="-.6">
+      <text x="0" y="149">Proxmox servers</text>
+      <text x="420" y="149">Compose projects</text>
+      <text x="840" y="149">Docker containers</text>
+    </g>
+  </g>
+</svg>

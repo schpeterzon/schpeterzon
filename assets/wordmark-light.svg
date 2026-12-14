@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title">
+  <title id="title">satyi · Infrastructure, automation and software</title>
+  <!-- TeX Gyre Heros Bold, optically spaced for this wordmark -->
+  <g fill="#191b1d" transform="translate(-4 122) scale(.153 -.153)">
+    <path transform="translate(0 0)" d="M520,160L520,167C520,229 485,275 414,296L237,347C198,358 188,367 188,389C188,419 220,439 269,439C336,439 369,415 370,366L505,366C503,480 415,549 270,549C133,549 48,480 48,369C48,303 66,267 166,236L333,184C368,173 380,162 380,147C380,114 341,101 276,101C212,101 178,113 166,171L29,171C33,53 120,-9 284,-9C436,-9 520,51 520,160Z"/>
+    <path transform="translate(537 0)" d="M524,0L524,17C499,40 492,55 492,83L492,383C492,493 417,549 271,549C125,549 49,487 40,362L175,362C182,418 205,436 274,436C328,436 355,418 355,382C355,325 313,331 243,319L187,309C80,290 28,244 28,146C28,41 102,-9 192,-9C252,-9 307,17 356,68C356,40 359,16 372,0L524,0ZM355,231C355,150 315,104 244,104C197,104 168,122 168,162C168,203 190,218 248,229L296,238C333,245 339,247 355,255L355,231Z"/>
+    <path transform="translate(1077 0)" d="M301,0L301,98C287,96 279,95 269,95C232,95 223,106 223,154L223,436L301,436L301,529L223,529L223,674L83,674L83,529L14,529L14,436L83,436L83,116C83,31 128,-4 220,-4C251,-4 276,-1 301,0Z"/>
+    <path transform="translate(1403 0)" d="M538,540L394,540L282,147L163,540L9,540L210,-23L210,-26C210,-77 172,-116 123,-116C112,-116 104,-115 86,-110L86,-215C107,-218 119,-219 136,-219C230,-219 279,-202 316,-99L538,540Z"/>
+    <path transform="translate(1930 0)" d="M207,0L207,540L67,540L67,0L207,0ZM209,605L209,745L69,745L69,605L209,605Z"/>
+  </g>
+  <text x="0" y="214" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="41" letter-spacing="-.8" fill="#434951">Infrastructure, automation &amp; software</text>
+  <g transform="translate(998 19) scale(1.02)" fill="#db401e">
+    <g transform="rotate(-35 100 100)">
+        <path d="M8 94A92 92 0 0 1 173 44H126A60 60 0 0 0 40 94ZM8 106H40A60 60 0 0 0 160 106H192A92 92 0 0 1 8 106ZM54 94A46 46 0 0 1 146 94Z"/>
+        <circle cx="174" cy="75" r="18"/>
+      </g>
+  </g>
+</svg>

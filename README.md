@@ -1,46 +1,54 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-  <img alt="SATYI homelab" src="assets/header-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg">
+  <img src="assets/wordmark-light.svg" alt="satyi · Infrastructure, automation and software" width="100%">
 </picture>
 
-I design, deploy, and operate production-style infrastructure at home: a three-node Proxmox VE cluster running a K3s Kubernetes cluster alongside Docker hosts, exposed through Cloudflare Tunnels. The homelab is where I test ideas before they reach work, and where I build open-source tooling that makes running it simpler.
+I run my own servers and build tools for the work that comes with them, from deploying a change to finding the right recovery guide during an outage.
 
-## Live status
+## Infrastructure & automation
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/metrics-light.svg">
-  <img alt="Live CPU, memory, and storage usage" src="assets/metrics-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/infrastructure-dark.svg">
+  <img src="assets/infrastructure-light.svg" alt="3 Proxmox servers, 25+ Compose projects and 45+ Docker containers" width="100%">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/loadmap-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/loadmap-light.svg">
-  <img alt="Seven-day CPU and memory heatmap" src="assets/loadmap-dark.svg" width="100%">
-</picture>
+- **Deployments.** A systemd timer checks GitHub every five minutes and deploys changes to a containerized service.
+- **Backup and recovery.** I automated daily encrypted file backups. In a recovery drill, I booted a restored VM and verified all ten sample files against their original checksums.
 
-## Infrastructure
+## Preparing for public release
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/topology-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/topology-light.svg">
-  <img alt="Infrastructure map from edge to workloads" src="assets/topology-dark.svg" width="100%">
-</picture>
+### <img src="assets/lyra.svg" width="23" height="23" align="middle" alt=""> Lyra · AI agent workspace
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
-  <img alt="Technology stack" src="assets/stack-dark.svg" width="100%">
-</picture>
+Lyra takes a coding task from a short brief to a pull request. Agents can now plan the work, run checks and pause for approval.
 
+### <img src="assets/relay.svg" width="23" height="23" align="middle" alt=""> Relay · Cross-device sharing
 
-<details>
-<summary>Collector notices (2)</summary>
+**Concept.** Relay would let trusted devices share a clipboard, transfer files and pick up open tabs. You could send a screenshot straight to Lyra or save a link to Atlas.
 
-- `docker: unreachable endpoints: ssh:homelab-agent@192.168.1.74: exit status 255`
-- `kubernetes: node query failed: exit status 1`
+### <img src="assets/zenith.svg" width="23" height="23" align="middle" alt=""> Zenith · Self-hosted dashboard
 
-</details>
+One board for services, home devices and AI tasks. The latest build adds command search and a queue where you can approve or reject agent actions.
 
-<sub>Snapshot 14 Dec 2026, 15:09 UTC. Rendered every four hours by <a href="https://github.com/schpeterzon/homelab-stat-for-bio">homelab-stat-for-bio</a>. Raw data: <a href="status.json">status.json</a>.</sub>
+### <img src="assets/atlas.svg" width="23" height="23" align="middle" alt=""> Atlas · Offline documentation
+
+Atlas turns Markdown guides into one HTML file you can open during an outage. Search, bookmarks and the original text all work offline.
+
+## Public projects
+
+**[Plectrum](https://github.com/schpeterzon/plectrum)** &nbsp; <sub>[Last commit · 12 Dec 2026](https://github.com/schpeterzon/plectrum/commit/c4c3b097ddceb49e23fd025c1f8f4f5fb5acd012)</sub>
+
+A KDE Plasma desktop with a circular app launcher, an audio visualizer and support for osu! skins.
+
+**[Homelab Stat for Bio](https://github.com/schpeterzon/homelab-stat-for-bio)** &nbsp; <sub>[Last commit · 2 Oct 2026](https://github.com/schpeterzon/homelab-stat-for-bio/commit/3c9624b48b2fdd0af23bb6584ccc0b697604bdb8)</sub>
+
+A Go tool that turns infrastructure metrics into SVG cards for GitHub READMEs, with layouts for light and dark themes.
+
+**[Study Timer](https://github.com/schpeterzon/study-timer)** &nbsp; <sub>[Last commit · 5 Nov 2026](https://github.com/schpeterzon/study-timer/commit/16d538ec736a322daa59e4b416a6261594c60ccc)</sub>
+
+A browser timer that alternates focus sessions and breaks. Choose your intervals, switch to fullscreen and track daily totals without an account.
+
+## Tools I use
+
+**Infrastructure** &nbsp; `Proxmox VE` `Docker` `NixOS` `Ansible`<br>
+**Automation** &nbsp; `Bash` `systemd` `GitHub Actions`<br>
+**Software** &nbsp; `TypeScript` `Node.js` `Go`

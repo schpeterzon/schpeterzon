@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="#ed542e" role="img" aria-labelledby="title">
+  <title id="title">Lyra</title>
+  <g transform="rotate(-35 100 100)">
+    <path d="M8 94A92 92 0 0 1 173 44H126A60 60 0 0 0 40 94ZM8 106H40A60 60 0 0 0 160 106H192A92 92 0 0 1 8 106Z"/>
+    <circle cx="174" cy="75" r="18"/>
+    <circle cx="100" cy="100" r="39"/>
+  </g>
+</svg>
