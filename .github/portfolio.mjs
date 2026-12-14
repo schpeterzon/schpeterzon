@@ -35,6 +35,18 @@ const projects = [
   },
 ]
 
+const tools = [
+  ['Infrastructure', 'Proxmox VE', 'NixOS', 'Docker', 'Docker Compose', 'Portainer'],
+  ['Networking', 'Tailscale', 'Cloudflare Tunnel', 'NGINX', 'Pi-hole'],
+  ['Monitoring & backups', 'Prometheus', 'Grafana', 'Proxmox Backup Server', 'ZFS'],
+  ['Automation', 'Ansible', 'Bash', 'systemd timers', 'GitHub Actions'],
+  ['Home automation', 'Home Assistant', 'MQTT'],
+  ['Software', 'TypeScript', 'JavaScript', 'Node.js', 'Python', 'Go', 'SQLite'],
+  ['Build & test', 'Git', 'Vite', 'Vitest', 'esbuild'],
+  ['Linux desktop', 'KDE Plasma', 'QML', 'Wayland', 'GTK 4'],
+  ['Local AI', 'Ollama', 'Open WebUI', 'ComfyUI'],
+]
+
 const owner = 'schpeterzon'
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
@@ -97,7 +109,10 @@ export async function render(read = github) {
     ...(upcoming.length ? ['## Preparing for public release', ...upcoming] : []),
     '## Public projects', ...available,
     '## Tools I use',
-    '**Infrastructure** &nbsp; `Proxmox VE` `Docker` `NixOS` `Ansible`<br>\n**Automation** &nbsp; `Bash` `systemd` `GitHub Actions`<br>\n**Software** &nbsp; `TypeScript` `Node.js` `Go`',
+    tools.map(([category, ...items]) =>
+      `**${category}** &nbsp; ${items.map(item => '`' + item + '`').join(' ')}`
+    ).join('<br>\n'),
+    'I use Node.js and CalDAV to keep my calendar in sync with scheduled jobs. GitHub Actions checks this portfolio daily, updates commit links and moves projects into the public section when their repositories go public.',
   ].join('\n\n') + '\n'
 }
 

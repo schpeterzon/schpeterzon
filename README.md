@@ -49,6 +49,14 @@ A browser timer that alternates focus sessions and breaks. Choose your intervals
 
 ## Tools I use
 
-**Infrastructure** &nbsp; `Proxmox VE` `Docker` `NixOS` `Ansible`<br>
-**Automation** &nbsp; `Bash` `systemd` `GitHub Actions`<br>
-**Software** &nbsp; `TypeScript` `Node.js` `Go`
+**Infrastructure** &nbsp; `Proxmox VE` `NixOS` `Docker` `Docker Compose` `Portainer`<br>
+**Networking** &nbsp; `Tailscale` `Cloudflare Tunnel` `NGINX` `Pi-hole`<br>
+**Monitoring & backups** &nbsp; `Prometheus` `Grafana` `Proxmox Backup Server` `ZFS`<br>
+**Automation** &nbsp; `Ansible` `Bash` `systemd timers` `GitHub Actions`<br>
+**Home automation** &nbsp; `Home Assistant` `MQTT`<br>
+**Software** &nbsp; `TypeScript` `JavaScript` `Node.js` `Python` `Go` `SQLite`<br>
+**Build & test** &nbsp; `Git` `Vite` `Vitest` `esbuild`<br>
+**Linux desktop** &nbsp; `KDE Plasma` `QML` `Wayland` `GTK 4`<br>
+**Local AI** &nbsp; `Ollama` `Open WebUI` `ComfyUI`
+
+I use Node.js and CalDAV to keep my calendar in sync with scheduled jobs. GitHub Actions checks this portfolio daily, updates commit links and moves projects into the public section when their repositories go public.
