@@ -1,73 +1,71 @@
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { render } from './portfolio.mjs'
 
 const repo = name => ({ name, owner: { login: 'schpeterzon' }, private: false, visibility: 'public' })
-const commit = {
-  sha: 'a'.repeat(40),
-  commit: { committer: { date: '2026-02-01T23:59:59Z' }, message: 'Unreviewed text' },
-}
+const now = ['rice-studio', 'punchcard', 'plectrum']
+const later = ['lyra', 'zenith', 'atlas']
+const links = page => [...page.matchAll(/<a href="([^"]+)"><picture>.*?srcset="assets\/page\/([a-z-]+)-phone-dark\.svg"/g)]
+  .map(([, url, picture]) => `${url} ${picture}`)
+const link = slug => `https://github.com/schpeterzon/${slug} ${slug}`
 
-test('only approved, public projects get links and commit lookups', async () => {
+test('only listed, public projects get a link, with a single request', async () => {
   const paths = []
   const read = async path => {
     paths.push(path)
-    if (path.startsWith('/users/')) return [
+    return [
       repo('plectrum'), repo('unlisted'), { ...repo('atlas'), private: true },
       { ...repo('zenith'), visibility: 'private' }, { ...repo('lyra'), owner: { login: 'someone' } },
     ]
-    return [commit]
   }
-  const result = await render(read)
-  assert.deepEqual(paths, ['/users/schpeterzon/repos?type=owner&per_page=100&page=1', '/repos/schpeterzon/plectrum/commits?per_page=1'])
-  assert.match(result, /### <img [^>]+> Atlas/)
-  assert.match(result, /Last commit · 1 Feb 2026/)
-  assert.doesNotMatch(result, /Unreviewed|unlisted|schpeterzon\/(lyra|relay|atlas|zenith)|status\.json/)
-  assert.equal(await render(read), result)
+  const page = await render(read)
+  assert.deepEqual(paths, ['/users/schpeterzon/repos?type=owner&per_page=100&page=1'])
+  assert.deepEqual(links(page), [link('plectrum')])
+  assert.doesNotMatch(page, /unlisted|rice-studio|punchcard/)
+  for (const slug of later) assert.match(page, new RegExp(`assets/page/${slug}-soon-light\\.svg" alt="[^"]+ Not public yet\\."`))
+  assert.equal(await render(read), page)
 })
 
-test('public releases move out of the preview section, including on later pages', async () => {
-  const result = await render(async path => {
-    if (path.endsWith('page=1') && path.startsWith('/users/')) return Array(100).fill(repo('other'))
-    if (path.endsWith('page=2')) return ['lyra', 'relay', 'zenith', 'atlas'].map(repo)
-    return [commit]
-  })
-  assert.doesNotMatch(result, /Preparing for public release/)
-  assert.match(result, /\[Atlas\]\(https:\/\/github.com\/schpeterzon\/atlas\)/)
+test('a release turns "soon" into a link below the other links, also when it is on a later page', async () => {
+  const before = await render(async () => now.map(repo))
+  assert.deepEqual(links(before), now.map(link))
+  assert.equal(before.match(/Not public yet/g).length, 3)
+  const after = await render(async path => path.endsWith('&page=1') ? Array(100).fill(repo('other')) : [...now, 'atlas'].map(repo))
+  assert.deepEqual(links(after), [...now, 'atlas'].map(link))
+  assert.doesNotMatch(after, /atlas-soon/)
+  assert.equal(after.match(/Not public yet/g).length, 2)
 })
 
-test('incomplete API responses cannot replace the profile', async () => {
+test('an empty or broken answer from GitHub cannot replace the profile', async () => {
   await assert.rejects(render(async () => []), /Empty public/)
-  await assert.rejects(render(async path => path.startsWith('/users/') ? [repo('plectrum')] : []), /Invalid commit/)
+  await assert.rejects(render(async () => [repo('other')]), /Empty public/)
+  await assert.rejects(render(async () => ({ message: 'unexpected' })), TypeError)
   await assert.rejects(render(async () => { throw new Error('rate limit') }), /rate limit/)
 })
 
-test('both banners have light and dark assets with accessible fallbacks', async () => {
-  const result = await render(async path => path.startsWith('/users/') ? [repo('plectrum')] : [commit])
-  const banners = [...result.matchAll(/<picture>([\s\S]*?)<\/picture>/g)]
-  assert.equal(banners.length, 2)
-  for (const [index, name] of ['wordmark', 'infrastructure'].entries()) {
-    const markup = banners[index][1]
-    assert.ok(markup.includes(`media="(prefers-color-scheme: dark)" srcset="assets/${name}-dark.svg"`))
-    assert.ok(markup.includes(`<img src="assets/${name}-light.svg"`))
-    assert.match(markup, /alt="[^"]+"/)
-    for (const theme of ['light', 'dark']) {
-      const file = new URL(`../assets/${name}-${theme}.svg`, import.meta.url)
-      assert.match(await readFile(file, 'utf8'), /<svg [^>]+>/)
+test('every picture exists in four versions, is drawn, is labelled with its alt text and loads nothing', async () => {
+  const used = new Set()
+  for (const names of [now, [...now, ...later]]) {
+    const page = await render(async () => names.map(repo))
+    const [note, ...rows] = page.trimEnd().split('\n')
+    assert.match(note, /^<!-- .* -->$/)
+    assert.equal(rows.length, 8)
+    for (const row of rows) {
+      const [, picture] = row.match(/^(?:<a href="[^"]+">)?<picture>(.+)<\/picture>(?:<\/a>)?$/)
+      const alt = picture.match(/ alt="([^"]+)"/)[1]
+      const files = [...picture.matchAll(/(?:srcset|src)="assets\/page\/([^"]+)"/g)].map(match => match[1])
+      assert.deepEqual(files.map(file => file.match(/(-phone)?-(dark|light)\.svg$/)[0]),
+        ['-phone-dark.svg', '-phone-light.svg', '-dark.svg', '-light.svg'])
+      for (const file of files) {
+        used.add(file)
+        const svg = await readFile(new URL(`../assets/page/${file}`, import.meta.url), 'utf8')
+        assert.equal(svg.match(/^<svg [^>]*aria-label="([^"]+)"/)[1], alt, `${file} is out of date, run portfolio-draw.py`)
+        assert.match(svg, /<path [^>]*d="M[^"]{50,}"/, `${file} is empty`)
+        assert.doesNotMatch(svg, /&(?!amp;|lt;|gt;|quot;)/, `${file} has a loose & and won't load`)
+        assert.doesNotMatch(svg.replace('xmlns="http://www.w3.org/2000/svg"', ''), /https?:|<script|<image|<use|url\(|@import|href/)
+      }
     }
   }
-})
-
-test('satyi keeps the GitHub account links and shows both project sections', async () => {
-  const result = await render(async path => path.startsWith('/users/') ? [repo('plectrum')] : [commit])
-  assert.match(result, /alt="satyi · Infrastructure/)
-  assert.match(result, /## Preparing for public release[\s\S]*## Public projects/)
-  assert.match(result, /Relay · Cross-device sharing\n\n\*\*Concept\.\*\*/)
-  assert.match(result, /\[Plectrum\]\(https:\/\/github.com\/schpeterzon\/plectrum\)/)
-  for (const name of ['lyra', 'relay', 'zenith', 'atlas']) {
-    assert.ok(result.includes(`src="assets/${name}.svg"`))
-    const svg = await readFile(new URL(`../assets/${name}.svg`, import.meta.url), 'utf8')
-    assert.match(svg, /<svg [^>]+>/)
-  }
+  assert.deepEqual([...used].sort(), (await readdir(new URL('../assets/page/', import.meta.url))).sort())
 })

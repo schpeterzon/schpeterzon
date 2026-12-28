@@ -1,0 +1,18 @@
+{
+  "headline": ["My servers have", "a busy day.", "I don’t."],
+  "about": "I run my own servers and build the tools I want on them.",
+  "projects": [
+    { "slug": "rice-studio", "name": "Rice Studio", "summary": "Restyle your KDE desktop. Undo it in one click." },
+    { "slug": "punchcard", "name": "Punchcard", "summary": "See how you use T3 Code. Unofficial KDE widget." },
+    { "slug": "plectrum", "name": "Plectrum", "summary": "Make your KDE desktop look and sound like osu!" },
+    { "slug": "lyra", "name": "Lyra", "summary": "Give an AI agent a task. Review its pull request.", "soon": true },
+    { "slug": "zenith", "name": "Zenith", "summary": "See your home, servers and agents on one board.", "soon": true },
+    { "slug": "atlas", "name": "Atlas", "summary": "Turn your docs into one file that works offline.", "soon": true }
+  ],
+  "tools": {
+    "Runs on": ["Proxmox VE", "NixOS", "Docker"],
+    "Watched by": ["Prometheus", "Grafana", "Uptime Kuma"],
+    "Backed up to": ["ZFS", "Proxmox Backup Server"],
+    "Automated with": ["Ansible", "Home Assistant", "Ollama"]
+  }
+}
