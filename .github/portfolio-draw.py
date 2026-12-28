@@ -15,6 +15,8 @@ import re
 import sys
 from functools import cache
 from pathlib import Path
+from xml.etree import ElementTree
+from xml.sax.saxutils import escape
 
 import numpy as np
 import uharfbuzz as hb
@@ -50,6 +52,7 @@ def mix(a, b, share):
 def svg(width, height, body, label, css=""):
     size = f'viewBox="0 0 {num(width)} {num(height)}" width="{num(width)}" height="{num(height)}"'
     style = f"<style>{css}</style>" if css else ""
+    label = escape(label, {'"': "&quot;"})
     return f'<svg xmlns="http://www.w3.org/2000/svg" {size} role="img" aria-label="{label}">{style}{body}</svg>'
 
 
@@ -310,6 +313,7 @@ def top_wide(c):
 
 
 def top_narrow(c):
+    # a phone does not show the "about" line, there it is only in the alt text
     body, height = dotted_name(c, NARROW, 60, 12, 18, .72)
     before = f"{BUSY} "
     font = inter_to_fit(before + CALM, NARROW - 2, 600, -28)
@@ -407,6 +411,7 @@ def phone_pair(draw):
 def save(name, wide, narrow):
     phone_dark, phone_light = phone_pair(narrow)
     for kind, picture in (("dark", wide(DARK)), ("light", wide(LIGHT)), ("phone-dark", phone_dark), ("phone-light", phone_light)):
+        ElementTree.fromstring(picture)  # stops here if a browser couldn't read the picture
         (OUT / f"{name}-{kind}.svg").write_text(picture + "\n")
 
 

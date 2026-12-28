@@ -37,14 +37,14 @@ test('a release turns "soon" into a link below the other links, also when it is 
   assert.equal(after.match(/Not public yet/g).length, 2)
 })
 
-test('incomplete API responses cannot replace the profile', async () => {
+test('an empty or broken answer from GitHub cannot replace the profile', async () => {
   await assert.rejects(render(async () => []), /Empty public/)
   await assert.rejects(render(async () => [repo('other')]), /Empty public/)
   await assert.rejects(render(async () => ({ message: 'unexpected' })), TypeError)
   await assert.rejects(render(async () => { throw new Error('rate limit') }), /rate limit/)
 })
 
-test('every picture exists in four versions, shows the same text as its alt text and loads nothing', async () => {
+test('every picture exists in four versions, is drawn, is labelled with its alt text and loads nothing', async () => {
   const used = new Set()
   for (const names of [now, [...now, ...later]]) {
     const page = await render(async () => names.map(repo))
@@ -61,6 +61,8 @@ test('every picture exists in four versions, shows the same text as its alt text
         used.add(file)
         const svg = await readFile(new URL(`../assets/page/${file}`, import.meta.url), 'utf8')
         assert.equal(svg.match(/^<svg [^>]*aria-label="([^"]+)"/)[1], alt, `${file} is out of date, run portfolio-draw.py`)
+        assert.match(svg, /<path [^>]*d="M[^"]{50,}"/, `${file} is empty`)
+        assert.doesNotMatch(svg, /&(?!amp;|lt;|gt;|quot;)/, `${file} has a loose & and won't load`)
         assert.doesNotMatch(svg.replace('xmlns="http://www.w3.org/2000/svg"', ''), /https?:|<script|<image|<use|url\(|@import|href/)
       }
     }

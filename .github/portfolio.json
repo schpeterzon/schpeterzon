@@ -5,7 +5,7 @@
     { "slug": "rice-studio", "name": "Rice Studio", "summary": "Restyle your KDE desktop. Undo it in one click." },
     { "slug": "punchcard", "name": "Punchcard", "summary": "See how you use T3 Code. Unofficial KDE widget." },
     { "slug": "plectrum", "name": "Plectrum", "summary": "Make your KDE desktop look and sound like osu!" },
-    { "slug": "lyra", "name": "Lyra", "summary": "Give an AI agent a task. Approve its pull request.", "soon": true },
+    { "slug": "lyra", "name": "Lyra", "summary": "Give an AI agent a task. Review its pull request.", "soon": true },
     { "slug": "zenith", "name": "Zenith", "summary": "See your home, servers and agents on one board.", "soon": true },
     { "slug": "atlas", "name": "Atlas", "summary": "Turn your docs into one file that works offline.", "soon": true }
   ],

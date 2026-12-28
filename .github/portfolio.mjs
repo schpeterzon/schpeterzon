@@ -26,6 +26,9 @@ async function github(path) {
 // That would drop the width from the phone rule, so there it is written without the space, which GitHub leaves alone.
 const narrow = ['(max-width: 600px)', '(min-width: 768px) and (max-width: 900px)']
 
+const signs = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
+const escape = text => text.replace(/[&<>"]/g, sign => signs[sign])
+
 function picture(name, alt) {
   const file = `assets/page/${name}`
   return [
@@ -33,7 +36,7 @@ function picture(name, alt) {
     `<source media="${narrow.map(width => `${width} and (prefers-color-scheme:dark)`).join(', ')}" srcset="${file}-phone-dark.svg">`,
     `<source media="${narrow.join(', ')}" srcset="${file}-phone-light.svg">`,
     `<source media="(prefers-color-scheme: dark)" srcset="${file}-dark.svg">`,
-    `<img src="${file}-light.svg" alt="${alt}" width="100%" align="top">`,
+    `<img src="${file}-light.svg" alt="${escape(alt)}" width="100%" align="top">`,
     '</picture>',
   ].join('')
 }
